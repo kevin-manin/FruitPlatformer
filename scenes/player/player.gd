@@ -20,6 +20,7 @@ const SIZE_SCALE := {
 var frozen := false
 var fruit_effect: Fruit.Type = Fruit.Type.APPLE
 var size: Fruit.Size = Fruit.Size.NORMAL
+var shake_tween: Tween
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var body_rect: ColorRect = $ColorRect
@@ -166,7 +167,9 @@ func _is_free(dims: Vector2, offset: float) -> bool:
 	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 func _shake() -> void:
-	var base_x := body_rect.position.x
-	var tween := create_tween()
+	if shake_tween:
+		shake_tween.kill()
+	var base_x := -_dims(size).x / 2.0
+	shake_tween = create_tween()
 	for x in [4.0, -4.0, 3.0, -3.0, 0.0]:
-		tween.tween_property(body_rect, "position:x", base_x + x, 0.04)
+		shake_tween.tween_property(body_rect, "position:x", base_x + x, 0.04)
