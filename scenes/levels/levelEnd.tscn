@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c6uk54vejgjf6"]
+
+[ext_resource type="Script" uid="uid://d0akgikqrdc3v" path="res://scripts/level.gd" id="1_uxwxk"]
+[ext_resource type="PackedScene" path="res://scenes/objects/epitech_logo.tscn" id="3_3m66r"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_u84sb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1200, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(200, 20)
+
+[node name="TestLevel" type="Node2D" unique_id=1893066746]
+script = ExtResource("1_uxwxk")
+debug_fruits = Array[int]([0])
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1435512335]
+position = Vector2(640, 600)
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1361277101]
+offset_left = -600.0
+offset_right = 600.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.35, 0.3, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=618401152]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Platform" type="StaticBody2D" parent="." unique_id=2034761768]
+position = Vector2(850, 470)
+
+[node name="ColorRect" type="ColorRect" parent="Platform" unique_id=881025670]
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.35, 0.3, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1104423018]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Player1" parent="." unique_id=111179487 instance=ExtResource("3_u84sb")]
+position = Vector2(500, 600)
+color = Color(0.9, 0.3, 0.3, 1)
+start_frozen = true
+
+[node name="Player2" parent="." unique_id=397602503 instance=ExtResource("3_u84sb")]
+position = Vector2(600, 600)
+color = Color(0.3, 0.6, 0.9, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2126843929]
+position = Vector2(640, 360)
+
+[node name="EpitechLogo" parent="." unique_id=882392343 instance=ExtResource("3_3m66r")]
+position = Vector2(326, 596)

@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hotbar.gd" id="1_hotbar"]
+
+[node name="Hotbar" type="CanvasLayer"]
+script = ExtResource("1_hotbar")
+
+[node name="Slots" type="HBoxContainer" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 816.0
+offset_bottom = 56.0
+theme_override_constants/separation = 32

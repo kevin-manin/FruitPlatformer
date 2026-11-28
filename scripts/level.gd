@@ -1,0 +1,53 @@
+extends Node2D
+
+@export var debug_fruits: Array[Fruit.Type] = []
+
+@onready var players := [$Player1, $Player2]
+var unlocked_fruits: Array[Fruit.Type] = []
+var selected := 0
+var hotbar: CanvasLayer
+var finished := false
+
+func _ready() -> void:
+	unlocked_fruits = GameManager.fruits_for_level(scene_file_path, debug_fruits)
+	hotbar = preload("res://scenes/ui/hotbar.tscn").instantiate()
+	add_child(hotbar)
+	hotbar.refresh(unlocked_fruits, selected)
+	if not players[0].frozen and not players[1].frozen:
+		players[1].freeze(Fruit.Type.APPLE)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("eat"):
+		eat()
+	elif event.is_action_pressed("restart"):
+		get_tree().reload_current_scene()
+	else:
+		for i in unlocked_fruits.size():
+			var action := "fruit_%d" % (i + 1)
+			if InputMap.has_action(action) and event.is_action_pressed(action):
+				selected = i
+				hotbar.refresh(unlocked_fruits, selected)
+
+func unlock_fruit(fruit: Fruit.Type) -> void:
+	if not unlocked_fruits.has(fruit):
+		unlocked_fruits.append(fruit)
+	selected = unlocked_fruits.find(fruit)
+	hotbar.refresh(unlocked_fruits, selected)
+
+func complete_level() -> void:
+	GameManager.complete_level(scene_file_path, unlocked_fruits)
+
+func finish() -> void:
+	finished = true
+	for player in players:
+		player.unfreeze()
+	await get_tree().create_timer(2.0).timeout
+	GameManager.finish_game()
+
+func eat() -> void:
+	if finished or unlocked_fruits.is_empty():
+		return
+	var mover = players[0] if not players[0].frozen else players[1]
+	var other = players[1] if mover == players[0] else players[0]
+	if mover.try_eat(unlocked_fruits[selected]):
+		other.unfreeze()
