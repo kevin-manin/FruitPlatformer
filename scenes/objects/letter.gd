@@ -16,7 +16,7 @@ var collected := false
 @onready var label: Label = $Label
 
 func _ready() -> void:
-	var letter := GameManager.letter_for(get_tree().current_scene.scene_file_path)
+	var letter: String = GameManager.letter_for(get_tree().current_scene.scene_file_path)
 	if TEXTURES.has(letter):
 		var texture: Texture2D = TEXTURES[letter]
 		sprite.texture = texture
