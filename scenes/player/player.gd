@@ -1,10 +1,9 @@
 extends CharacterBody2D
 
-const BASE_SIZE := Vector2(32, 48)
-const SIZE_SCALE := {
-	Fruit.Size.NORMAL: 1.0,
-	Fruit.Size.BIG: 2.0,
-	Fruit.Size.SMALL: 0.5,
+const SIZE_DIMS := {
+	Fruit.Size.NORMAL: Vector2(32, 48),
+	Fruit.Size.BIG: Vector2(64, 128),
+	Fruit.Size.SMALL: Vector2(16, 24),
 }
 
 @export var color := Color.WHITE
@@ -41,14 +40,14 @@ func try_eat(fruit: Fruit.Type) -> bool:
 		Sfx.play("refused")
 		return false
 	position.x += offset
-	var old_factor: float = SIZE_SCALE[size]
+	var old_height := _dims(size).y
 	freeze(fruit)
-	var new_factor: float = SIZE_SCALE[size]
+	var new_height := _dims(size).y
 	Sfx.play("eat")
 	Sfx.play("freeze")
-	if new_factor > old_factor:
+	if new_height > old_height:
 		Sfx.play("grow")
-	elif new_factor < old_factor:
+	elif new_height < old_height:
 		Sfx.play("shrink")
 	return true
 
@@ -133,8 +132,8 @@ func _push_crates() -> void:
 			other.push(direction)
 
 func _dims(s: Fruit.Size) -> Vector2:
-	var factor: float = SIZE_SCALE[s]
-	return BASE_SIZE * factor
+	var dims: Vector2 = SIZE_DIMS[s]
+	return dims
 
 func _apply_size(new_size: Fruit.Size) -> void:
 	size = new_size
@@ -145,11 +144,10 @@ func _apply_size(new_size: Fruit.Size) -> void:
 	body_rect.size = dims
 
 func _find_room(new_size: Fruit.Size):
-	var new_factor: float = SIZE_SCALE[new_size]
-	var old_factor: float = SIZE_SCALE[size]
-	if new_factor <= old_factor:
-		return 0.0
 	var dims := _dims(new_size)
+	var current := _dims(size)
+	if dims.x <= current.x and dims.y <= current.y:
+		return 0.0
 	var half_extra := (dims.x - _dims(size).x) / 2.0
 	for offset in [0.0, -half_extra, half_extra]:
 		if _is_free(dims, offset):
