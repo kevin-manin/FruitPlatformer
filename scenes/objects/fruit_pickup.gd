@@ -1,24 +1,22 @@
 @tool
 extends Area2D
 
-const COLORS := {
-	Fruit.Type.APPLE: Color(0.4, 0.8, 0.3),
-	Fruit.Type.ORANGE: Color(1.0, 0.6, 0.1),
-	Fruit.Type.WATERMELON: Color(0.95, 0.4, 0.5),
-	Fruit.Type.BLUEBERRY: Color(0.45, 0.35, 0.9),
-}
+const DISPLAY_SIZE := 32.0
 
 @export var type: Fruit.Type = Fruit.Type.APPLE:
 	set(value):
 		type = value
 		_update_visual()
 
-@onready var rect: ColorRect = $ColorRect
+@onready var sprite: Sprite2D = $Sprite
 
 func _ready() -> void:
 	_update_visual()
 	if not Engine.is_editor_hint():
 		body_entered.connect(_on_body_entered)
+		var tween := create_tween().set_loops()
+		tween.tween_property(sprite, "position:y", -4.0, 0.6).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(sprite, "position:y", 4.0, 0.6).set_trans(Tween.TRANS_SINE)
 
 func _on_body_entered(body: Node) -> void:
 	if not body.has_method("try_eat"):
@@ -32,4 +30,7 @@ func _on_body_entered(body: Node) -> void:
 func _update_visual() -> void:
 	if not is_node_ready():
 		return
-	rect.color = COLORS[type]
+	var texture: Texture2D = Fruit.TEXTURES[type]
+	sprite.texture = texture
+	var largest := maxf(texture.get_width(), texture.get_height())
+	sprite.scale = Vector2.ONE * DISPLAY_SIZE / largest

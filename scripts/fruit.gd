@@ -17,3 +17,10 @@ const SIZE_OF := {
 	Type.WATERMELON: Size.BIG,
 	Type.BLUEBERRY: Size.SMALL,
 }
+
+const TEXTURES := {
+	Type.APPLE: preload("res://assets/sprites/fruits/Apple.png"),
+	Type.ORANGE: preload("res://assets/sprites/fruits/Orange.png"),
+	Type.WATERMELON: preload("res://assets/sprites/fruits/Watermelon.png"),
+	Type.BLUEBERRY: preload("res://assets/sprites/fruits/Blueberry.png"),
+}

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8jqybjy2gjvv"]
 
 [ext_resource type="Script" uid="uid://d0akgikqrdc3v" path="res://scripts/level.gd" id="1_6xh4u"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://brnua5pj2wvk3" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="2_v45ci"]
 [ext_resource type="PackedScene" path="res://scenes/objects/pressure_plate.tscn" id="4_48ne7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="5_6xh4u"]
@@ -50,12 +50,10 @@ position = Vector2(908, 444)
 
 [node name="Player1" parent="." unique_id=111179487 instance=ExtResource("2_player")]
 position = Vector2(500, 600)
-color = Color(0.9, 0.3, 0.3, 1)
 start_frozen = true
 
 [node name="Player2" parent="." unique_id=397602503 instance=ExtResource("2_player")]
 position = Vector2(600, 600)
-color = Color(0.3, 0.6, 0.9, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2126843929]
 position = Vector2(640, 360)

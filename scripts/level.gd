@@ -2,6 +2,11 @@ extends Node2D
 
 @export var debug_fruits: Array[Fruit.Type] = []
 
+const SKINS := [
+	preload("res://assets/sprites/characters/man1.png"),
+	preload("res://assets/sprites/characters/man2.png"),
+]
+
 @onready var players := [$Player1, $Player2]
 var unlocked_fruits: Array[Fruit.Type] = []
 var selected := 0
@@ -9,6 +14,9 @@ var hotbar: CanvasLayer
 var finished := false
 
 func _ready() -> void:
+	for i in players.size():
+		if players[i].texture == null:
+			players[i].set_texture(SKINS[i])
 	unlocked_fruits = GameManager.fruits_for_level(scene_file_path, debug_fruits)
 	hotbar = preload("res://scenes/ui/hotbar.tscn").instantiate()
 	add_child(hotbar)

@@ -1,11 +1,15 @@
 extends Area2D
 
+const DISPLAY_WIDTH := 224.0
+
 var done := false
 
-@onready var label: Label = $Label
+@onready var sprite: Sprite2D = $Sprite
 
 func _ready() -> void:
-	label.text = GameManager.WORD
+	var factor := DISPLAY_WIDTH / sprite.texture.get_width()
+	sprite.scale = Vector2(factor, factor)
+	sprite.position = Vector2(0, -sprite.texture.get_height() * factor / 2.0)
 
 func _physics_process(_delta: float) -> void:
 	if done:
