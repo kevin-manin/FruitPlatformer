@@ -20,12 +20,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("eat"):
 		eat()
 	elif event.is_action_pressed("restart"):
+		Sfx.play("restart")
 		get_tree().reload_current_scene()
 	else:
 		for i in unlocked_fruits.size():
 			var action := "fruit_%d" % (i + 1)
 			if InputMap.has_action(action) and event.is_action_pressed(action):
 				selected = i
+				Sfx.play("select")
 				hotbar.refresh(unlocked_fruits, selected)
 
 func unlock_fruit(fruit: Fruit.Type) -> void:
@@ -39,6 +41,7 @@ func complete_level() -> void:
 
 func finish() -> void:
 	finished = true
+	Sfx.play("victory")
 	for player in players:
 		player.unfreeze()
 	await get_tree().create_timer(2.0).timeout

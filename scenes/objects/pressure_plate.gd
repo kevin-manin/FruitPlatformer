@@ -29,6 +29,7 @@ func _physics_process(_delta: float) -> void:
 			break
 	if now != pressed:
 		pressed = now
+		Sfx.play("plate_press" if pressed else "plate_release")
 		_update_visual()
 		pressed_changed.emit(pressed)
 

@@ -24,6 +24,7 @@ func _on_body_entered(body: Node) -> void:
 	if not body.has_method("try_eat"):
 		return
 	var level := get_tree().current_scene
+	Sfx.play("fruit_unlock")
 	if level.has_method("unlock_fruit"):
 		level.unlock_fruit(type)
 	queue_free()

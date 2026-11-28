@@ -37,9 +37,18 @@ func try_eat(fruit: Fruit.Type) -> bool:
 	var offset = _find_room(new_size)
 	if offset == null:
 		_shake()
+		Sfx.play("refused")
 		return false
 	position.x += offset
+	var old_factor: float = SIZE_SCALE[size]
 	freeze(fruit)
+	var new_factor: float = SIZE_SCALE[size]
+	Sfx.play("eat")
+	Sfx.play("freeze")
+	if new_factor > old_factor:
+		Sfx.play("grow")
+	elif new_factor < old_factor:
+		Sfx.play("shrink")
 	return true
 
 func freeze(fruit: Fruit.Type) -> void:
@@ -50,6 +59,7 @@ func freeze(fruit: Fruit.Type) -> void:
 
 func unfreeze() -> void:
 	frozen = false
+	Sfx.play("unfreeze")
 	body_rect.modulate = Color.WHITE
 
 func is_bouncy() -> bool:
@@ -86,10 +96,14 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 	if jump != 0.0 and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump
+		Sfx.play("jump")
 	velocity.x = Input.get_axis("move_left", "move_right") * speed
 
 	var fall_speed := velocity.y
+	var was_on_floor := is_on_floor()
 	move_and_slide()
+	if not was_on_floor and is_on_floor() and fall_speed > 100.0:
+		Sfx.play("land")
 	_check_bounce(fall_speed)
 	_push_crates()
 
@@ -103,6 +117,7 @@ func _check_bounce(fall_speed: float) -> void:
 			var bounce := fall_speed * bounce_factor
 			if bounce >= min_bounce:
 				velocity.y = -bounce
+				Sfx.play("bounce")
 			return
 
 func _push_crates() -> void:

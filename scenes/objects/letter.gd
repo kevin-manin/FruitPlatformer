@@ -12,6 +12,7 @@ func _on_body_entered(body: Node) -> void:
 	if collected or not body.has_method("try_eat"):
 		return
 	collected = true
+	Sfx.play("letter")
 	var level := get_tree().current_scene
 	if level.has_method("complete_level"):
 		level.complete_level()

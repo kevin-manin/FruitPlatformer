@@ -13,6 +13,7 @@ extends StaticBody2D
 @export var plates: Array[PressurePlate] = []
 
 var is_open := false
+var initialized := false
 
 @onready var rect: ColorRect = $ColorRect
 @onready var collision: CollisionShape2D = $CollisionShape2D
@@ -25,6 +26,7 @@ func _ready() -> void:
 			if plate:
 				plate.pressed_changed.connect(_on_plate_changed)
 	_update_state()
+	initialized = true
 
 func _on_plate_changed(_pressed: bool) -> void:
 	_update_state()
@@ -38,7 +40,10 @@ func _update_state() -> void:
 			if plate and plate.pressed:
 				active = true
 				break
+	var was_open := is_open
 	is_open = starts_open != active
+	if initialized and not Engine.is_editor_hint() and was_open != is_open:
+		Sfx.play("wall_open" if is_open else "wall_close")
 	collision.set_deferred("disabled", is_open)
 	rect.color = Color(0.3, 0.3, 0.38, 0.25 if is_open else 1.0)
 

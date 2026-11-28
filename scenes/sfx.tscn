@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cvftoamuh3q1i"]
+
+[ext_resource type="Script" uid="uid://cfm7455vg3l5k" path="res://scripts/sfx.gd" id="1_sfx"]
+
+[node name="Sfx" type="Node" unique_id=331750886]
+script = ExtResource("1_sfx")
