@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://cvftoamuh3q1i"]
 
 [ext_resource type="Script" uid="uid://cfm7455vg3l5k" path="res://scripts/sfx.gd" id="1_sfx"]
+[ext_resource type="AudioStream" uid="uid://27wu40t203wd" path="res://assets/audio/jump.wav" id="2_3b1dl"]
+[ext_resource type="AudioStream" uid="uid://wpxjbokpyw2b" path="res://assets/audio/eat.wav" id="3_g4ugh"]
+[ext_resource type="AudioStream" uid="uid://bo8r5la4qx5xh" path="res://assets/audio/land.wav" id="3_wbsoo"]
+[ext_resource type="AudioStream" uid="uid://bwk11ble6gfn7" path="res://assets/audio/denied.wav" id="4_agiar"]
+[ext_resource type="AudioStream" uid="uid://orh335x0o8i3" path="res://assets/audio/grow.wav" id="6_wbsoo"]
+[ext_resource type="AudioStream" uid="uid://iubv5a3a6p03" path="res://assets/audio/shrink.wav" id="7_kysc4"]
+[ext_resource type="AudioStream" uid="uid://b55d0l7rrygu7" path="res://assets/audio/boing.wav" id="8_sqrre"]
 
 [node name="Sfx" type="Node" unique_id=331750886]
 script = ExtResource("1_sfx")
+jump = ExtResource("2_3b1dl")
+land = ExtResource("3_wbsoo")
+eat = ExtResource("3_g4ugh")
+refused = ExtResource("4_agiar")
+grow = ExtResource("6_wbsoo")
+shrink = ExtResource("7_kysc4")
+bounce = ExtResource("8_sqrre")
