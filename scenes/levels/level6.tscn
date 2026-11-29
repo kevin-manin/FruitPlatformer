@@ -29,37 +29,25 @@ big = true
 position = Vector2(1200, 672)
 
 [node name="Marche1" parent="." unique_id=1342646478 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
-position = Vector2(64, 640)
+position = Vector2(64, 624)
 size = Vector2(64, 32)
 starts_open = true
 plates = [NodePath("../PS")]
 
 [node name="Marche2" parent="." unique_id=856114502 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
-position = Vector2(192, 576)
+position = Vector2(192, 544)
 size = Vector2(64, 32)
 starts_open = true
 plates = [NodePath("../PS")]
 
 [node name="Marche3" parent="." unique_id=1434724017 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
-position = Vector2(64, 512)
+position = Vector2(64, 464)
 size = Vector2(64, 32)
 starts_open = true
 plates = [NodePath("../PS")]
 
 [node name="Marche4" parent="." unique_id=1231369677 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
-position = Vector2(192, 448)
-size = Vector2(64, 32)
-starts_open = true
-plates = [NodePath("../PS")]
-
-[node name="Marche5" parent="." unique_id=957644101 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
-position = Vector2(64, 384)
-size = Vector2(64, 32)
-starts_open = true
-plates = [NodePath("../PS")]
-
-[node name="Marche6" parent="." unique_id=629185930 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
-position = Vector2(192, 320)
+position = Vector2(192, 384)
 size = Vector2(64, 32)
 starts_open = true
 plates = [NodePath("../PS")]
