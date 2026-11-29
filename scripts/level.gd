@@ -3,8 +3,8 @@ extends Node2D
 @export var debug_fruits: Array[Fruit.Type] = []
 
 const SKINS := [
-	preload("res://assets/sprites/characters/man1.png"),
-	preload("res://assets/sprites/characters/man2.png"),
+	preload("res://assets/sprites/characters/man 1.png"),
+	preload("res://assets/sprites/characters/man 2.png"),
 ]
 
 @onready var players := [$Player1, $Player2]

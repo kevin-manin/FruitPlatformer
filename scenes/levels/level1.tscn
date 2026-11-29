@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://d0akgikqrdc3v" path="res://scripts/level.gd" id="1_1seuy"]
 [ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="2_2r1tl"]
 [ext_resource type="PackedScene" uid="uid://brnua5pj2wvk3" path="res://scenes/player/player.tscn" id="3_8a7m2"]
+[ext_resource type="Texture2D" uid="uid://biiqfysfldkgh" path="res://assets/sprites/characters/man 1.png" id="4_5ntmo"]
 [ext_resource type="PackedScene" path="res://scenes/objects/pressure_plate.tscn" id="4_plydf"]
 [ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="5_5ntmo"]
+[ext_resource type="Texture2D" uid="uid://jul1p7pycmq1" path="res://assets/sprites/characters/man 2.png" id="5_nkeig"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fruit_pickup.tscn" id="6_nkeig"]
 [ext_resource type="PackedScene" path="res://scenes/objects/letter.tscn" id="7_2r1tl"]
 
@@ -19,6 +21,7 @@ script = ExtResource("1_1seuy")
 debug_fruits = Array[int]([0])
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1435512335]
+visible = false
 position = Vector2(640, 600)
 
 [node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1361277101]
@@ -51,10 +54,12 @@ position = Vector2(908, 444)
 
 [node name="Player1" parent="." unique_id=111179487 instance=ExtResource("3_8a7m2")]
 position = Vector2(500, 600)
+texture = ExtResource("4_5ntmo")
 start_frozen = true
 
 [node name="Player2" parent="." unique_id=397602503 instance=ExtResource("3_8a7m2")]
 position = Vector2(600, 600)
+texture = ExtResource("5_nkeig")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2126843929]
 position = Vector2(640, 360)

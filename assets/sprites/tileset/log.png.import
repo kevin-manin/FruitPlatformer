@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jknge4km8jar"
-path="res://.godot/imported/man2.png-be0aaa9ced56cc52d3528668c00ecdca.ctex"
+uid="uid://bd5mp2n0frnxk"
+path="res://.godot/imported/log.png-0e395a759cdda4948f7e3eccb3e53b93.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/man2.png"
-dest_files=["res://.godot/imported/man2.png-be0aaa9ced56cc52d3528668c00ecdca.ctex"]
+source_file="res://assets/sprites/tileset/log.png"
+dest_files=["res://.godot/imported/log.png-0e395a759cdda4948f7e3eccb3e53b93.ctex"]
 
 [params]
 
