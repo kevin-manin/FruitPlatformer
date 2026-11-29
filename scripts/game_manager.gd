@@ -133,6 +133,14 @@ func level_index(level_path: String) -> int:
 			return i
 	return -1
 
+func level_name(level_path: String) -> String:
+	var index := level_index(level_path)
+	if index >= 0:
+		return "Niveau %d" % (index + 1)
+	if final_level and final_level.resource_path == level_path:
+		return "Niveau final"
+	return "Niveau ?"
+
 func letter_for(level_path: String) -> String:
 	var index := level_index(level_path)
 	if index >= 0 and index < WORD.length():

@@ -3,6 +3,10 @@ extends CanvasLayer
 const ICON_SIZE := 48
 
 @onready var slots: HBoxContainer = $Slots
+@onready var level_label: Label = $LevelName
+
+func set_level_name(text: String) -> void:
+	level_label.text = text
 
 func refresh(fruits: Array[Fruit.Type], selected: int) -> void:
 	for child in slots.get_children():

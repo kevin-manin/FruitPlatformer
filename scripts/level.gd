@@ -37,6 +37,7 @@ func _ready() -> void:
 	unlocked_fruits = GameManager.fruits_for_level(scene_file_path, debug_fruits)
 	hotbar = preload("res://scenes/ui/hotbar.tscn").instantiate()
 	add_child(hotbar)
+	hotbar.set_level_name(GameManager.level_name(scene_file_path))
 	add_child(preload("res://scenes/ui/pause_menu.tscn").instantiate())
 	tip = preload("res://scenes/ui/tip.tscn").instantiate()
 	add_child(tip)
@@ -121,7 +122,8 @@ func _begin_dialogue() -> void:
 		label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		label.offset_left = -300
 		label.offset_right = -16
-		label.offset_top = 12
+		label.offset_top = 52
+		label.offset_bottom = 80
 		skip_hint.add_child(label)
 		add_child(skip_hint)
 	skip_hint.show()
