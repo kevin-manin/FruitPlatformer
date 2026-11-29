@@ -1,0 +1,123 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" uid="uid://d0akgikqrdc3v" path="res://scripts/level.gd" id="1_level"]
+[ext_resource type="TileSet" path="res://assets/sprites/tileset/stone_tileset.tres" id="2_tiles"]
+[ext_resource type="PackedScene" uid="uid://brnua5pj2wvk3" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/crate.tscn" id="4_crate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/pressure_plate.tscn" id="5_plate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="6_wall"]
+[ext_resource type="PackedScene" path="res://scenes/objects/letter.tscn" id="7_letter"]
+
+[node name="Level7" type="Node2D"]
+script = ExtResource("1_level")
+debug_fruits = Array[int]([0, 1, 2, 3])
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 6, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 8, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 9, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 10, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 11, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 12, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 13, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 14, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 15, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 16, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 17, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 18, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 19, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 20, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 21, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 2, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 5, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 6, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 7, 0, 4, 0, 0, 0, 2, 0, 0, 0, 0, 0, 7, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 7, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 8, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 8, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 9, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 9, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 10, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 10, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 11, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 11, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 12, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 12, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 13, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 13, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 14, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 14, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 15, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 15, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 16, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 16, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 17, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 17, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 18, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 18, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 19, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 19, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 20, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 20, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 20, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 20, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 21, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 21, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 21, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 21, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 22, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 22, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 22, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 22, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 23, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 23, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 23, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 23, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 24, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 24, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 24, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 24, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 25, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 25, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 25, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 25, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 26, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 26, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 26, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 26, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 27, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 27, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 27, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 27, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 28, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 28, 0, 11, 0, 0, 0, 1, 0, 0, 0, 0, 0, 28, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 28, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 29, 0, 4, 0, 0, 0, 2, 0, 0, 0, 0, 0, 29, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 6, 0, 0, 0, 0, 0, 1, 0, 0, 0, 29, 0, 7, 0, 0, 0, 0, 0, 1, 0, 0, 0, 29, 0, 8, 0, 0, 0, 0, 0, 1, 0, 0, 0, 29, 0, 9, 0, 0, 0, 0, 0, 1, 0, 0, 0, 29, 0, 10, 0, 0, 0, 0, 0, 1, 0, 0, 0, 29, 0, 11, 0, 0, 0, 2, 0, 0, 0, 0, 0, 29, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 29, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 30, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 30, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 31, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 31, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 32, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 6, 0, 0, 0, 0, 0, 1, 0, 0, 0, 32, 0, 7, 0, 0, 0, 0, 0, 1, 0, 0, 0, 32, 0, 8, 0, 0, 0, 0, 0, 1, 0, 0, 0, 32, 0, 9, 0, 0, 0, 0, 0, 1, 0, 0, 0, 32, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 32, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 33, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 33, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 33, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 34, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 34, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 34, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 35, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 35, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 35, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 35, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 35, 0, 17, 0, 0, 0, 0, 0, 1, 0, 0, 0, 35, 0, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 35, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 35, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 36, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 36, 0, 9, 0, 0, 0, 1, 0, 0, 0, 0, 0, 36, 0, 15, 0, 0, 0, 1, 0, 0, 0, 0, 0, 36, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 36, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 37, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 37, 0, 9, 0, 0, 0, 1, 0, 0, 0, 0, 0, 37, 0, 15, 0, 0, 0, 1, 0, 0, 0, 0, 0, 37, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 37, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 38, 0, 4, 0, 0, 0, 2, 0, 0, 0, 0, 0, 38, 0, 9, 0, 0, 0, 2, 0, 0, 0, 0, 0, 38, 0, 15, 0, 0, 0, 2, 0, 0, 0, 0, 0, 38, 0, 21, 0, 0, 0, 1, 0, 0, 0, 0, 0, 38, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 6, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 7, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 8, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 9, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 10, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 11, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 12, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 13, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 14, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 15, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 17, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 19, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 39, 0, 21, 0, 0, 0, 1, 0, 1, 0, 0, 0, 39, 0, 22, 0, 0, 0, 1, 0, 1, 0, 0, 0)
+tile_set = ExtResource("2_tiles")
+
+[node name="PA" parent="." instance=ExtResource("5_plate")]
+position = Vector2(400, 672)
+
+[node name="PB" parent="." instance=ExtResource("5_plate")]
+position = Vector2(528, 672)
+
+[node name="PR" parent="." instance=ExtResource("5_plate")]
+position = Vector2(752, 672)
+
+[node name="PH" parent="." instance=ExtResource("5_plate")]
+position = Vector2(880, 672)
+
+[node name="PG" parent="." instance=ExtResource("5_plate")]
+position = Vector2(1216, 672)
+big = true
+
+[node name="P4" parent="." instance=ExtResource("5_plate")]
+position = Vector2(848, 352)
+
+[node name="MarcheA1" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(112, 608)
+size = Vector2(160, 16)
+starts_open = true
+plates = [NodePath("../PA")]
+
+[node name="MarcheB2" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(112, 528)
+size = Vector2(160, 16)
+starts_open = true
+plates = [NodePath("../PB")]
+
+[node name="MarcheA3" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(112, 448)
+size = Vector2(160, 16)
+starts_open = true
+plates = [NodePath("../PA")]
+
+[node name="MarcheB4" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(112, 368)
+size = Vector2(160, 16)
+starts_open = true
+plates = [NodePath("../PB")]
+
+[node name="MarcheA5" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(112, 288)
+size = Vector2(160, 16)
+starts_open = true
+plates = [NodePath("../PA")]
+
+[node name="MarcheB6" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(112, 208)
+size = Vector2(160, 16)
+starts_open = true
+plates = [NodePath("../PB")]
+
+[node name="PontPG" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(432, 160)
+size = Vector2(352, 32)
+starts_open = true
+plates = [NodePath("../PG")]
+
+[node name="PlateformePG" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(848, 256)
+size = Vector2(96, 32)
+plates = [NodePath("../PG")]
+
+[node name="MurP4" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(624, 672)
+size = Vector2(32, 288)
+plates = [NodePath("../P4")]
+
+[node name="Trappe" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(992, 160)
+size = Vector2(64, 32)
+plates = [NodePath("../PR")]
+
+[node name="MurWH" parent="." node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(1136, 288)
+size = Vector2(32, 128)
+plates = [NodePath("../PH")]
+
+[node name="BasFente" parent="." instance=ExtResource("6_wall")]
+position = Vector2(1136, 632)
+size = Vector2(32, 24)
+
+[node name="Plafond" parent="." instance=ExtResource("6_wall")]
+position = Vector2(640, 0)
+size = Vector2(1280, 32)
+
+[node name="Crate" parent="." instance=ExtResource("4_crate")]
+position = Vector2(848, 224)
+
+[node name="Player1" parent="." instance=ExtResource("3_player")]
+position = Vector2(336, 672)
+
+[node name="Player2" parent="." instance=ExtResource("3_player")]
+position = Vector2(464, 672)
+start_frozen = true
+
+[node name="Letter" parent="." instance=ExtResource("7_letter")]
+position = Vector2(1232, 272)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)

@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://blraiit346ks7"]
+
+[ext_resource type="Script" uid="uid://d0akgikqrdc3v" path="res://scripts/level.gd" id="1_level"]
+[ext_resource type="TileSet" uid="uid://6jl47fdfv1vt" path="res://assets/sprites/tileset/stone_tileset.tres" id="2_tiles"]
+[ext_resource type="PackedScene" uid="uid://brnua5pj2wvk3" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/pressure_plate.tscn" id="5_plate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/wall.tscn" id="6_wall"]
+[ext_resource type="PackedScene" path="res://scenes/objects/letter.tscn" id="7_letter"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fruit_pickup.tscn" id="8_fruit"]
+
+[node name="Level6" type="Node2D" unique_id=1808586235]
+script = ExtResource("1_level")
+debug_fruits = Array[int]([0, 2, 3])
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1100261983]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAEAAAAAAAEAAAACAAEAAAAAAAIAAAACAAEAAAAAAAMAAAACAAEAAAAAAAQAAAACAAEAAAAAAAUAAAACAAEAAAAAAAYAAAACAAEAAAAAAAcAAAACAAEAAAAAAAgAAAACAAEAAAAAAAkAAAACAAEAAAAAAAoAAAACAAEAAAAAAAsAAAACAAEAAAAAAAwAAAACAAEAAAAAAA0AAAACAAEAAAAAAA4AAAACAAEAAAAAAA8AAAACAAEAAAAAABAAAAACAAEAAAAAABEAAAACAAEAAAAAABIAAAACAAEAAAAAABMAAAACAAEAAAAAABQAAAACAAEAAAAAABUAAAABAAEAAAAAABYAAAABAAEAAAABABUAAAABAAAAAAABABYAAAABAAEAAAACABUAAAABAAAAAAACABYAAAABAAEAAAADABUAAAABAAAAAAADABYAAAABAAEAAAAEABUAAAABAAAAAAAEABYAAAABAAEAAAAFABUAAAABAAAAAAAFABYAAAABAAEAAAAGABUAAAABAAAAAAAGABYAAAABAAEAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAEAAAAHAAoAAAAAAAEAAAAHAAsAAAAAAAEAAAAHAAwAAAAAAAEAAAAHAA0AAAAAAAEAAAAHAA4AAAAAAAEAAAAHAA8AAAAAAAEAAAAHABAAAAAAAAEAAAAHABEAAAAAAAEAAAAHABIAAAAAAAEAAAAHABUAAAABAAAAAAAHABYAAAABAAEAAAAIAAgAAAABAAAAAAAIAAkAAAABAAEAAAAIAAoAAAABAAEAAAAIAAsAAAABAAEAAAAIAAwAAAABAAEAAAAIAA0AAAABAAEAAAAIAA4AAAABAAEAAAAIAA8AAAABAAEAAAAIABAAAAABAAEAAAAIABEAAAABAAEAAAAIABIAAAABAAEAAAAIABUAAAABAAAAAAAIABYAAAABAAEAAAAJAAgAAAACAAAAAAAJAAkAAAACAAEAAAAJAAoAAAACAAEAAAAJAAsAAAACAAEAAAAJAAwAAAACAAEAAAAJAA0AAAACAAEAAAAJAA4AAAACAAEAAAAJAA8AAAACAAEAAAAJABAAAAACAAEAAAAJABEAAAACAAEAAAAJABIAAAACAAEAAAAJABUAAAABAAAAAAAJABYAAAABAAEAAAAKABUAAAABAAAAAAAKABYAAAABAAEAAAALABUAAAABAAAAAAALABYAAAABAAEAAAAMABUAAAABAAAAAAAMABYAAAABAAEAAAANABUAAAABAAAAAAANABYAAAABAAEAAAAOABUAAAABAAAAAAAOABYAAAABAAEAAAAPABUAAAABAAAAAAAPABYAAAABAAEAAAAQABUAAAABAAAAAAAQABYAAAABAAEAAAARABUAAAABAAAAAAARABYAAAABAAEAAAASABUAAAABAAAAAAASABYAAAABAAEAAAATABUAAAABAAAAAAATABYAAAABAAEAAAAUABUAAAABAAAAAAAUABYAAAABAAEAAAAVABUAAAABAAAAAAAVABYAAAABAAEAAAAWABUAAAABAAAAAAAWABYAAAABAAEAAAAXABUAAAABAAAAAAAXABYAAAABAAEAAAAYABUAAAABAAAAAAAYABYAAAABAAEAAAAZAAwAAAAAAAAAAAAZABUAAAABAAAAAAAZABYAAAABAAEAAAAaAAwAAAABAAAAAAAaABUAAAABAAAAAAAaABYAAAABAAEAAAAbAAwAAAABAAAAAAAbABUAAAABAAAAAAAbABYAAAABAAEAAAAcAAwAAAABAAAAAAAcABUAAAABAAAAAAAcABYAAAABAAEAAAAdAAwAAAABAAAAAAAdABUAAAABAAAAAAAdABYAAAABAAEAAAAeAAwAAAABAAAAAAAeABUAAAABAAAAAAAeABYAAAABAAEAAAAfAAwAAAABAAAAAAAfABUAAAABAAAAAAAfABYAAAABAAEAAAAgAAwAAAABAAAAAAAgABUAAAABAAAAAAAgABYAAAABAAEAAAAhAAwAAAABAAAAAAAhABUAAAABAAAAAAAhABYAAAABAAEAAAAiAAwAAAABAAAAAAAiABAAAAAAAAAAAAAiABEAAAAAAAAAAAAiABIAAAAAAAEAAAAiABUAAAABAAAAAAAiABYAAAABAAEAAAAjAAwAAAABAAAAAAAjABAAAAABAAAAAAAjABUAAAABAAAAAAAjABYAAAABAAEAAAAkAAwAAAABAAAAAAAkABAAAAABAAAAAAAkABUAAAABAAAAAAAkABYAAAABAAEAAAAlAAwAAAABAAAAAAAlABAAAAABAAAAAAAlABUAAAABAAAAAAAlABYAAAABAAEAAAAmAAwAAAACAAAAAAAmABAAAAACAAAAAAAmABUAAAABAAAAAAAmABYAAAABAAEAAAAnAAAAAAAAAAEAAAAnAAEAAAAAAAEAAAAnAAIAAAAAAAEAAAAnAAMAAAAAAAEAAAAnAAQAAAAAAAEAAAAnAAUAAAAAAAEAAAAnAAYAAAAAAAEAAAAnAAcAAAAAAAEAAAAnAAgAAAAAAAEAAAAnAAkAAAAAAAEAAAAnAAoAAAAAAAEAAAAnAAsAAAAAAAEAAAAnAAwAAAAAAAEAAAAnAA0AAAAAAAEAAAAnAA4AAAAAAAEAAAAnAA8AAAAAAAEAAAAnABAAAAAAAAEAAAAnABEAAAAAAAEAAAAnABIAAAAAAAEAAAAnABMAAAAAAAEAAAAnABQAAAAAAAEAAAAnABUAAAABAAEAAAAnABYAAAABAAEAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="PS" parent="." unique_id=2055252798 instance=ExtResource("5_plate")]
+position = Vector2(640, 672)
+big = true
+
+[node name="PG" parent="." unique_id=872080443 instance=ExtResource("5_plate")]
+position = Vector2(928, 384)
+big = true
+
+[node name="PC" parent="." unique_id=996167729 instance=ExtResource("5_plate")]
+position = Vector2(1200, 672)
+
+[node name="Marche1" parent="." unique_id=1342646478 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(64, 640)
+size = Vector2(64, 32)
+starts_open = true
+plates = [NodePath("../PS")]
+
+[node name="Marche2" parent="." unique_id=856114502 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(192, 576)
+size = Vector2(64, 32)
+starts_open = true
+plates = [NodePath("../PS")]
+
+[node name="Marche3" parent="." unique_id=1434724017 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(64, 512)
+size = Vector2(64, 32)
+starts_open = true
+plates = [NodePath("../PS")]
+
+[node name="Marche4" parent="." unique_id=1231369677 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(192, 448)
+size = Vector2(64, 32)
+starts_open = true
+plates = [NodePath("../PS")]
+
+[node name="Marche5" parent="." unique_id=957644101 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(64, 384)
+size = Vector2(64, 32)
+starts_open = true
+plates = [NodePath("../PS")]
+
+[node name="Marche6" parent="." unique_id=629185930 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(192, 320)
+size = Vector2(64, 32)
+starts_open = true
+plates = [NodePath("../PS")]
+
+[node name="PorteD" parent="." unique_id=573236921 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(816, 672)
+size = Vector2(32, 256)
+plates = [NodePath("../PG")]
+
+[node name="MurWC" parent="." unique_id=1239408926 node_paths=PackedStringArray("plates") instance=ExtResource("6_wall")]
+position = Vector2(1136, 384)
+size = Vector2(32, 160)
+plates = [NodePath("../PC")]
+
+[node name="BasFenteGauche" parent="." unique_id=1298321519 instance=ExtResource("6_wall")]
+position = Vector2(272, 632)
+size = Vector2(96, 24)
+
+[node name="BasFenteSalle" parent="." unique_id=938606719 instance=ExtResource("6_wall")]
+position = Vector2(1104, 632)
+size = Vector2(32, 24)
+
+[node name="Plafond" parent="." unique_id=48234360 instance=ExtResource("6_wall")]
+position = Vector2(640, 0)
+size = Vector2(1280, 32)
+
+[node name="Orange" parent="." unique_id=286099799 instance=ExtResource("8_fruit")]
+position = Vector2(165, 625)
+type = 1
+
+[node name="Player1" parent="." unique_id=859669687 instance=ExtResource("3_player")]
+position = Vector2(512, 672)
+
+[node name="Player2" parent="." unique_id=1601541857 instance=ExtResource("3_player")]
+position = Vector2(576, 672)
+start_frozen = true
+
+[node name="Letter" parent="." unique_id=1554320960 instance=ExtResource("7_letter")]
+position = Vector2(1216, 368)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1749805959]
+position = Vector2(640, 360)

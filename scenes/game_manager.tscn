@@ -3,9 +3,14 @@
 [ext_resource type="Script" uid="uid://cibxui8lolfxp" path="res://scripts/game_manager.gd" id="1_gm"]
 [ext_resource type="PackedScene" uid="uid://ca4iygtcu7vft" path="res://scenes/levels/level1.tscn" id="2_udu3i"]
 [ext_resource type="PackedScene" uid="uid://c8k35abvpsqff" path="res://scenes/levels/level2.tscn" id="3_oo155"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level3.tscn" id="4_eaq8r"]
 [ext_resource type="PackedScene" uid="uid://c6uk54vejgjf6" path="res://scenes/levels/levelEnd.tscn" id="4_oo155"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level4.tscn" id="5_ternb"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level5.tscn" id="6_q8mjp"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level6.tscn" id="7_k4jhu"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level7.tscn" id="8_frtjd"]
 
 [node name="GameManager" type="Node" unique_id=1692624479]
 script = ExtResource("1_gm")
-levels = Array[PackedScene]([ExtResource("2_udu3i"), ExtResource("3_oo155")])
+levels = Array[PackedScene]([ExtResource("2_udu3i"), ExtResource("3_oo155"), ExtResource("4_eaq8r"), ExtResource("5_ternb"), ExtResource("6_q8mjp"), ExtResource("7_k4jhu"), ExtResource("8_frtjd")])
 final_level = ExtResource("4_oo155")
