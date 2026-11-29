@@ -7,6 +7,7 @@ signal closed
 @onready var sfx_slider: HSlider = $Sfx/Slider
 
 func _ready() -> void:
+	PixelText.apply_tree(self)
 	master_slider.value = Sfx.master_level * 100.0
 	music_slider.value = Sfx.music_level * 100.0
 	sfx_slider.value = Sfx.sfx_level * 100.0

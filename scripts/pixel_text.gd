@@ -28,3 +28,9 @@ static func to_pixel(text: String) -> String:
 static func apply(control: Control, text: String) -> void:
 	control.add_theme_font_override("font", font())
 	control.set("text", to_pixel(text))
+
+static func apply_tree(root: Node) -> void:
+	if root is Label or root is Button:
+		apply(root, root.text)
+	for child in root.get_children():
+		apply_tree(child)

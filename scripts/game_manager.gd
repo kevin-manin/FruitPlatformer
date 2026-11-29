@@ -15,8 +15,14 @@ var elapsed := 0.0
 var timing := false
 var timer_label: Label
 var seen_tips: Array[String] = []
+var best_time := -1.0
+var full_run := false
+var new_record := false
+
+const SAVE_PATH := "user://save.cfg"
 
 func _ready() -> void:
+	_load_best()
 	var layer := CanvasLayer.new()
 	layer.layer = 10
 	add_child(layer)
@@ -47,6 +53,8 @@ func fruits_for_level(level_path: String, debug_fruits: Array[Fruit.Type]) -> Ar
 		in_progress = true
 		elapsed = 0.0
 		timing = true
+		new_record = false
+		full_run = level_index(level_path) == 0
 		timer_label.show()
 		if level_index(level_path) == 0:
 			unlocked_fruits = starting_fruits.duplicate()
@@ -68,6 +76,22 @@ func complete_level(level_path: String, fruits: Array[Fruit.Type]) -> void:
 
 func stop_timer() -> void:
 	timing = false
+
+func record_time() -> void:
+	if not full_run:
+		return
+	full_run = false
+	new_record = best_time < 0.0 or elapsed < best_time
+	if new_record:
+		best_time = elapsed
+		var config := ConfigFile.new()
+		config.set_value("records", "best_time", best_time)
+		config.save(SAVE_PATH)
+
+func _load_best() -> void:
+	var config := ConfigFile.new()
+	if config.load(SAVE_PATH) == OK:
+		best_time = config.get_value("records", "best_time", -1.0)
 
 func start_timer() -> void:
 	timing = true

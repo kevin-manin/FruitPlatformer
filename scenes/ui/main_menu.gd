@@ -4,6 +4,18 @@ extends Control
 @onready var credits_box: VBoxContainer = $Credits
 
 func _ready() -> void:
+	PixelText.apply_tree(self)
+	var best := Label.new()
+	best.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	best.add_theme_font_size_override("font_size", 28)
+	best.add_theme_color_override("font_outline_color", Color.BLACK)
+	best.add_theme_constant_override("outline_size", 8)
+	if GameManager.best_time >= 0.0:
+		PixelText.apply(best, "Meilleur temps : " + GameManager.format_time(GameManager.best_time))
+	else:
+		PixelText.apply(best, "Meilleur temps : aucun")
+	main_box.add_child(best)
+	main_box.move_child(best, 1)
 	$Main/Start.pressed.connect(_on_start)
 	$Main/Settings.pressed.connect(_on_settings)
 	$SettingsPanel.closed.connect(_on_settings_closed)

@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var resume_button: Button = $Root/Box/Resume
 
 func _ready() -> void:
+	PixelText.apply_tree(self)
 	hide()
 	$Root/Box/Resume.pressed.connect(resume)
 	$Root/Box/Restart.pressed.connect(_on_restart)

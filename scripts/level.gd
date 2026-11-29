@@ -192,6 +192,7 @@ func complete_level() -> void:
 func finish() -> void:
 	finished = true
 	GameManager.stop_timer()
+	GameManager.record_time()
 	Sfx.play("victory")
 	if final_intro:
 		say(players[0], "On peut bouger tous les deux !", 2.0)
