@@ -42,5 +42,5 @@ letter = ExtResource("11_p0lpm")
 restart = ExtResource("12_p0lpm")
 victory = ExtResource("11_fcgco")
 music = SubResource("AudioStreamOggVorbis_fcgco")
-sfx_volume_db = -0.09
+sfx_volume_db = -6.0
 music_volume_db = -15.0
