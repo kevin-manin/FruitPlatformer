@@ -5,6 +5,15 @@ extends Control
 
 func _ready() -> void:
 	PixelText.apply_tree(self)
+	var background := TextureRect.new()
+	background.texture = preload("res://assets/sprites/background/bg_basic.png")
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(background)
+	move_child(background, $Background.get_index() + 1)
 	var best := Label.new()
 	best.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	best.add_theme_font_size_override("font_size", 28)

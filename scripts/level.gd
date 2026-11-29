@@ -8,6 +8,7 @@ const SKINS := [
 	preload("res://assets/sprites/characters/man 1.png"),
 	preload("res://assets/sprites/characters/man 2.png"),
 ]
+const BACKGROUND := preload("res://assets/sprites/background/bg_basic.png")
 const WALK_SHEETS := [
 	preload("res://assets/sprites/characters/man-1-v3-sheet.png"),
 	preload("res://assets/sprites/characters/man-2-v4-sheet.png"),
@@ -35,6 +36,7 @@ func _ready() -> void:
 		if players[i].walk_sheet == null:
 			players[i].set_walk_sheet(WALK_SHEETS[i])
 	unlocked_fruits = GameManager.fruits_for_level(scene_file_path, debug_fruits)
+	_add_background()
 	hotbar = preload("res://scenes/ui/hotbar.tscn").instantiate()
 	add_child(hotbar)
 	hotbar.set_level_name(GameManager.level_name(scene_file_path))
@@ -69,6 +71,19 @@ func _play_final() -> void:
 	await say(players[0], "Et on redeviendra enfin normaux !", 2.5)
 	_lock(false)
 	_end_dialogue()
+
+func _add_background() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = -10
+	var image := TextureRect.new()
+	image.texture = BACKGROUND
+	image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(image)
+	add_child(layer)
 
 func _show_rules() -> void:
 	if GameManager.level_index(scene_file_path) == 0 and GameManager.first_time("intro"):
