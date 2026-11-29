@@ -26,6 +26,7 @@ func _ready() -> void:
 	unlocked_fruits = GameManager.fruits_for_level(scene_file_path, debug_fruits)
 	hotbar = preload("res://scenes/ui/hotbar.tscn").instantiate()
 	add_child(hotbar)
+	add_child(preload("res://scenes/ui/pause_menu.tscn").instantiate())
 	hotbar.refresh(unlocked_fruits, selected)
 	if not players[0].frozen and not players[1].frozen:
 		players[1].freeze(Fruit.Type.APPLE)

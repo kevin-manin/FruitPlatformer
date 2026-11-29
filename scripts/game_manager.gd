@@ -5,6 +5,7 @@ const WORD := "EPITECH"
 @export var levels: Array[PackedScene] = []
 @export var final_level: PackedScene
 @export var end_screen: PackedScene = preload("res://scenes/ui/end_screen.tscn")
+@export_file("*.tscn") var main_menu := "res://scenes/ui/main_menu.tscn"
 @export var starting_fruits: Array[Fruit.Type] = [Fruit.Type.APPLE]
 
 var unlocked_fruits: Array[Fruit.Type] = []
@@ -79,6 +80,16 @@ func restart_game() -> void:
 	elapsed = 0.0
 	if not levels.is_empty():
 		get_tree().change_scene_to_packed.call_deferred(levels[0])
+
+func go_to_menu() -> void:
+	get_tree().paused = false
+	letters.clear()
+	unlocked_fruits.clear()
+	in_progress = false
+	timing = false
+	elapsed = 0.0
+	timer_label.hide()
+	get_tree().change_scene_to_file.call_deferred(main_menu)
 
 func level_index(level_path: String) -> int:
 	for i in levels.size():
