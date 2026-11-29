@@ -22,6 +22,10 @@ var tip: CanvasLayer
 var story := false
 var bubbles := {}
 var waiting_eat := false
+var dialogue_active := false
+var skipping := false
+var skip_hint: CanvasLayer
+var flash: CanvasLayer
 var prompt: CanvasLayer
 
 func _ready() -> void:
@@ -56,42 +60,86 @@ func _ready() -> void:
 		_play_final()
 
 func _play_final() -> void:
+	_begin_dialogue()
 	_lock(true)
-	await get_tree().create_timer(0.6).timeout
+	await wait(0.6)
 	await say(players[0], "On a rassemblé toutes les lettres du saint logo Epitech !", 3.0)
 	await say(players[1], "Il ne reste plus qu'à monter dessus tous les deux !", 3.0)
 	await say(players[0], "Et on redeviendra enfin normaux !", 2.5)
 	_lock(false)
+	_end_dialogue()
 
 func _show_rules() -> void:
 	if GameManager.level_index(scene_file_path) == 0 and GameManager.first_time("intro"):
 		tip.add("Bienvenue !", "Tu contrôles deux amis, mais un seul bouge à la fois. Manger un fruit (E) fige celui qui mange et réveille l'autre.\n\nChoisis ton fruit avec 1 à 4.\nR pour recommencer le niveau, Échap pour la pause.")
 
 func _play_intro() -> void:
+	_begin_dialogue()
 	_lock(true)
-	await get_tree().create_timer(0.6).timeout
+	await wait(0.6)
 	await say(players[0], "On part en balade ?", 2.2)
 	await say(players[1], "Toujours ensemble, comme d'hab !", 2.2)
 	_lock(false)
+	_end_dialogue()
 
 func _play_apple(eater: Node, other: Node) -> void:
+	_begin_dialogue()
 	_lock(true)
 	await say(eater, "Miam… Hé ! Je ne peux plus bouger !", 2.5)
 	await say(other, "Tu es figé ? Laisse-moi goûter à ce fruit aussi !", 2.5)
+	_end_dialogue()
 	_show_prompt("Appuie sur E pour manger la pomme")
 	waiting_eat = true
 
 func _after_story_eat(freed: Node, frozen_one: Node) -> void:
 	waiting_eat = false
 	_hide_prompt()
+	_begin_dialogue()
 	_lock(true)
 	await say(freed, "Oh ! Je peux de nouveau bouger !", 2.5)
 	await say(frozen_one, "Oh non, c'est moi qui suis figé maintenant !", 2.5)
 	await say(freed, "Il faut retrouver le saint logo Epitech pour redevenir normaux !", 3.0)
 	_lock(false)
+	_end_dialogue()
 	_show_rules()
 	_explain(Fruit.Type.APPLE)
 	GameManager.start_timer()
+
+func _begin_dialogue() -> void:
+	dialogue_active = true
+	skipping = false
+	if skip_hint == null:
+		skip_hint = CanvasLayer.new()
+		skip_hint.layer = 5
+		var label := Label.new()
+		PixelText.apply(label, "E pour passer")
+		label.add_theme_font_size_override("font_size", 22)
+		label.add_theme_color_override("font_outline_color", Color.BLACK)
+		label.add_theme_constant_override("outline_size", 6)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		label.offset_left = -300
+		label.offset_right = -16
+		label.offset_top = 12
+		skip_hint.add_child(label)
+		add_child(skip_hint)
+	skip_hint.show()
+
+func _end_dialogue() -> void:
+	dialogue_active = false
+	skipping = false
+	for bubble in bubbles.values():
+		if is_instance_valid(bubble):
+			bubble.queue_free()
+	bubbles.clear()
+	if skip_hint:
+		skip_hint.hide()
+
+func wait(duration: float) -> void:
+	var end := Time.get_ticks_msec() + int(duration * 1000.0)
+	while Time.get_ticks_msec() < end and not skipping:
+		await get_tree().process_frame
 
 func story_locked() -> bool:
 	return players[0].locked and not waiting_eat
@@ -101,8 +149,15 @@ func _lock(value: bool) -> void:
 		player.locked = value
 
 func _show_prompt(text: String) -> void:
-	prompt = CanvasLayer.new()
-	prompt.layer = 5
+	prompt = _banner(text)
+	var label: Label = prompt.get_child(0)
+	var tween := label.create_tween().set_loops()
+	tween.tween_property(label, "modulate:a", 0.4, 0.6)
+	tween.tween_property(label, "modulate:a", 1.0, 0.6)
+
+func _banner(text: String) -> CanvasLayer:
+	var layer := CanvasLayer.new()
+	layer.layer = 5
 	var label := Label.new()
 	PixelText.apply(label, text)
 	label.add_theme_font_size_override("font_size", 28)
@@ -112,11 +167,21 @@ func _show_prompt(text: String) -> void:
 	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	label.offset_top = 300
 	label.offset_bottom = 340
-	prompt.add_child(label)
-	add_child(prompt)
-	var tween := label.create_tween().set_loops()
-	tween.tween_property(label, "modulate:a", 0.4, 0.6)
-	tween.tween_property(label, "modulate:a", 1.0, 0.6)
+	layer.add_child(label)
+	add_child(layer)
+	return layer
+
+func _flash(text: String) -> void:
+	if flash:
+		flash.queue_free()
+	var layer := _banner(text)
+	flash = layer
+	var label: Label = layer.get_child(0)
+	label.add_theme_color_override("font_color", Color(1, 0.55, 0.45))
+	var tween := label.create_tween()
+	tween.tween_interval(1.2)
+	tween.tween_property(label, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(layer.queue_free)
 
 func _hide_prompt() -> void:
 	if prompt:
@@ -124,6 +189,8 @@ func _hide_prompt() -> void:
 		prompt = null
 
 func say(player: Node2D, text: String, duration: float) -> void:
+	if skipping:
+		return
 	if bubbles.has(player) and is_instance_valid(bubbles[player]):
 		bubbles[player].queue_free()
 	var bubble := PanelContainer.new()
@@ -152,12 +219,18 @@ func say(player: Node2D, text: String, duration: float) -> void:
 	bubble.position = Vector2(-bubble.size.x / 2.0, -player.get_node("CollisionShape2D").shape.size.y - bubble.size.y - 12.0)
 	bubble.modulate.a = 1.0
 	Sfx.play("select")
-	await get_tree().create_timer(duration).timeout
+	if dialogue_active:
+		await wait(duration)
+	else:
+		await get_tree().create_timer(duration).timeout
 	if is_instance_valid(bubble):
 		bubble.queue_free()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("eat"):
+		if dialogue_active:
+			skipping = true
+			return
 		eat()
 	elif event.is_action_pressed("restart"):
 		Sfx.play("restart")
@@ -209,7 +282,11 @@ func eat() -> void:
 		return
 	var mover = players[0] if not players[0].frozen else players[1]
 	var other = players[1] if mover == players[0] else players[0]
-	if mover.try_eat(unlocked_fruits[selected]):
-		other.unfreeze()
-		if waiting_eat:
-			_after_story_eat(other, mover)
+	var fruit: Fruit.Type = unlocked_fruits[selected]
+	if not mover.try_eat(fruit):
+		var growing: bool = Fruit.SIZE_OF[fruit] == Fruit.Size.BIG or (mover.size == Fruit.Size.SMALL and Fruit.SIZE_OF[fruit] == Fruit.Size.NORMAL)
+		_flash("Pas assez de place pour grandir !" if growing else "Pas assez de place !")
+		return
+	other.unfreeze()
+	if waiting_eat:
+		_after_story_eat(other, mover)
