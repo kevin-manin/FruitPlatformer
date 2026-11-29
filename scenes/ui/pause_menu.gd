@@ -12,6 +12,8 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if get_tree().paused and not visible:
+			return
 		get_viewport().set_input_as_handled()
 		if $Root/SettingsPanel.visible:
 			$Root/SettingsPanel.close()

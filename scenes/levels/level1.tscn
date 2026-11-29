@@ -1,13 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://ca4iygtcu7vft"]
+[gd_scene load_steps=6 format=3 uid="uid://ca4iygtcu7vft"]
 
 [ext_resource type="Script" uid="uid://d0akgikqrdc3v" path="res://scripts/level.gd" id="1_level"]
 [ext_resource type="TileSet" path="res://assets/sprites/tileset/stone_tileset.tres" id="2_tiles"]
 [ext_resource type="PackedScene" uid="uid://brnua5pj2wvk3" path="res://scenes/player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/objects/letter.tscn" id="4_letter"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fruit_pickup.tscn" id="5_fruit"]
 
 [node name="Level1" type="Node2D"]
 script = ExtResource("1_level")
 debug_fruits = Array[int]([0])
+story_intro = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 texture_filter = 1
@@ -15,11 +17,14 @@ tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 
 tile_set = ExtResource("2_tiles")
 
 [node name="Player1" parent="." instance=ExtResource("3_player")]
-position = Vector2(304, 672)
+position = Vector2(96, 672)
 start_frozen = true
 
 [node name="Player2" parent="." instance=ExtResource("3_player")]
-position = Vector2(368, 672)
+position = Vector2(160, 672)
+
+[node name="Pomme" parent="." instance=ExtResource("5_fruit")]
+position = Vector2(528, 652)
 
 [node name="Letter" parent="." instance=ExtResource("4_letter")]
 position = Vector2(800, 520)

@@ -14,6 +14,7 @@ var in_progress := false
 var elapsed := 0.0
 var timing := false
 var timer_label: Label
+var seen_tips: Array[String] = []
 
 func _ready() -> void:
 	var layer := CanvasLayer.new()
@@ -68,11 +69,15 @@ func complete_level(level_path: String, fruits: Array[Fruit.Type]) -> void:
 func stop_timer() -> void:
 	timing = false
 
+func start_timer() -> void:
+	timing = true
+
 func finish_game() -> void:
 	timing = false
 	get_tree().change_scene_to_packed.call_deferred(end_screen)
 
 func restart_game() -> void:
+	seen_tips.clear()
 	letters.clear()
 	unlocked_fruits.clear()
 	in_progress = false
@@ -83,6 +88,7 @@ func restart_game() -> void:
 
 func go_to_menu() -> void:
 	get_tree().paused = false
+	seen_tips.clear()
 	letters.clear()
 	unlocked_fruits.clear()
 	in_progress = false
@@ -90,6 +96,12 @@ func go_to_menu() -> void:
 	elapsed = 0.0
 	timer_label.hide()
 	get_tree().change_scene_to_file.call_deferred(main_menu)
+
+func first_time(key: String) -> bool:
+	if seen_tips.has(key):
+		return false
+	seen_tips.append(key)
+	return true
 
 func level_index(level_path: String) -> int:
 	for i in levels.size():
