@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings.tscn" id="2_settings"]
+[ext_resource type="Script" path="res://scenes/ui/menu_background.gd" id="2_scenery"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -20,6 +21,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.66, 0.78, 0.9, 1)
+
+[node name="Scenery" type="Node2D" parent="."]
+script = ExtResource("2_scenery")
 
 [node name="Main" type="VBoxContainer" parent="."]
 layout_mode = 1

@@ -28,6 +28,7 @@ var walk_region := Rect2()
 var walk_frame_height := 0.0
 var anim_time := 0.0
 var current_frame := -1
+var icon_regions := {}
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var sprite: Sprite2D = $Sprite
@@ -70,6 +71,7 @@ func try_eat(fruit: Fruit.Type) -> bool:
 		Sfx.play("refused")
 		return false
 	position.x += offset
+	_pop_icon(fruit)
 	var old_height := _dims(size).y
 	freeze(fruit)
 	var new_height := _dims(size).y
@@ -242,3 +244,23 @@ func _shake() -> void:
 	shake_tween = create_tween()
 	for x in [4.0, -4.0, 3.0, -3.0, 0.0]:
 		shake_tween.tween_property(sprite, "position:x", x, 0.04)
+
+func _pop_icon(fruit: Fruit.Type) -> void:
+	var tex: Texture2D = Fruit.TEXTURES[fruit]
+	if not icon_regions.has(fruit):
+		icon_regions[fruit] = Rect2(tex.get_image().get_used_rect())
+	var region: Rect2 = icon_regions[fruit]
+	var icon := Sprite2D.new()
+	icon.texture = tex
+	icon.region_enabled = true
+	icon.region_rect = region
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.z_index = 10
+	var factor := 28.0 / maxf(region.size.x, region.size.y)
+	icon.scale = Vector2(factor, factor)
+	get_parent().add_child(icon)
+	icon.global_position = global_position + Vector2(0, -_dims(size).y - 20.0)
+	var tween := icon.create_tween().set_parallel()
+	tween.tween_property(icon, "position:y", icon.position.y - 30.0, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(icon, "modulate:a", 0.0, 0.5).set_delay(0.3)
+	tween.chain().tween_callback(icon.queue_free)
