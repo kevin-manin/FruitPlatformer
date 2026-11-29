@@ -15,7 +15,7 @@ const WALK_SHEETS := [
 
 @onready var players := [$Player1, $Player2]
 var unlocked_fruits: Array[Fruit.Type] = []
-var selected := 0
+var selections := [0, 0]
 var hotbar: CanvasLayer
 var finished := false
 var tip: CanvasLayer
@@ -44,12 +44,12 @@ func _ready() -> void:
 		story = true
 		GameManager.stop_timer()
 		unlocked_fruits.clear()
-		hotbar.refresh(unlocked_fruits, selected)
+		_refresh_hotbar()
 		for player in players:
 			player.unfreeze()
 		_play_intro()
 		return
-	hotbar.refresh(unlocked_fruits, selected)
+	_refresh_hotbar()
 	GameManager.start_timer()
 	if not players[0].frozen and not players[1].frozen:
 		players[1].freeze(Fruit.Type.APPLE)
@@ -239,21 +239,32 @@ func _unhandled_input(event: InputEvent) -> void:
 		for i in unlocked_fruits.size():
 			var action := "fruit_%d" % (i + 1)
 			if InputMap.has_action(action) and event.is_action_pressed(action):
-				selected = i
+				selections[_active_index()] = i
 				Sfx.play("select")
-				hotbar.refresh(unlocked_fruits, selected)
+				_refresh_hotbar()
 
 func unlock_fruit(fruit: Fruit.Type, by: Node = null) -> void:
 	if not unlocked_fruits.has(fruit):
 		unlocked_fruits.append(fruit)
-	selected = unlocked_fruits.find(fruit)
-	hotbar.refresh(unlocked_fruits, selected)
+	var index := unlocked_fruits.find(fruit)
+	var picker: int = players.find(by) if by in players else _active_index()
+	selections[picker] = index
+	_refresh_hotbar()
 	if story and fruit == Fruit.Type.APPLE and by in players:
 		story = false
 		by.freeze(Fruit.Type.APPLE)
 		_play_apple(by, players[1] if by == players[0] else players[0])
 		return
 	_explain(fruit)
+
+func _active_index() -> int:
+	return 1 if players[0].frozen and not players[1].frozen else 0
+
+func _selected() -> int:
+	return clampi(selections[_active_index()], 0, maxi(unlocked_fruits.size() - 1, 0))
+
+func _refresh_hotbar() -> void:
+	hotbar.refresh(unlocked_fruits, _selected())
 
 func _explain(fruit: Fruit.Type) -> void:
 	if GameManager.first_time("fruit_%d" % fruit):
@@ -282,11 +293,12 @@ func eat() -> void:
 		return
 	var mover = players[0] if not players[0].frozen else players[1]
 	var other = players[1] if mover == players[0] else players[0]
-	var fruit: Fruit.Type = unlocked_fruits[selected]
+	var fruit: Fruit.Type = unlocked_fruits[_selected()]
 	if not mover.try_eat(fruit):
 		var growing: bool = Fruit.SIZE_OF[fruit] == Fruit.Size.BIG or (mover.size == Fruit.Size.SMALL and Fruit.SIZE_OF[fruit] == Fruit.Size.NORMAL)
 		_flash("Pas assez de place pour grandir !" if growing else "Pas assez de place !")
 		return
 	other.unfreeze()
+	_refresh_hotbar()
 	if waiting_eat:
 		_after_story_eat(other, mover)
