@@ -6,18 +6,23 @@ func _ready() -> void:
 	hide()
 	$Root/Box/Resume.pressed.connect(resume)
 	$Root/Box/Restart.pressed.connect(_on_restart)
+	$Root/Box/Settings.pressed.connect(_on_settings)
+	$Root/SettingsPanel.closed.connect(_on_settings_closed)
 	$Root/Box/Quit.pressed.connect(_on_quit)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if visible:
+		if $Root/SettingsPanel.visible:
+			$Root/SettingsPanel.close()
+		elif visible:
 			resume()
 		else:
 			open()
 
 func open() -> void:
 	show()
+	$Root/Box.show()
 	get_tree().paused = true
 	resume_button.grab_focus()
 
@@ -33,3 +38,11 @@ func _on_restart() -> void:
 
 func _on_quit() -> void:
 	GameManager.go_to_menu()
+
+func _on_settings() -> void:
+	$Root/Box.hide()
+	$Root/SettingsPanel.open()
+
+func _on_settings_closed() -> void:
+	$Root/Box.show()
+	$Root/Box/Settings.grab_focus()

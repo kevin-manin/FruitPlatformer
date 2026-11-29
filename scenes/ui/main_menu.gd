@@ -5,6 +5,8 @@ extends Control
 
 func _ready() -> void:
 	$Main/Start.pressed.connect(_on_start)
+	$Main/Settings.pressed.connect(_on_settings)
+	$SettingsPanel.closed.connect(_on_settings_closed)
 	$Main/Credits.pressed.connect(_on_credits)
 	$Main/Quit.pressed.connect(_on_quit)
 	$Credits/Back.pressed.connect(_on_back)
@@ -13,6 +15,14 @@ func _ready() -> void:
 
 func _on_start() -> void:
 	GameManager.restart_game()
+
+func _on_settings() -> void:
+	main_box.hide()
+	$SettingsPanel.open()
+
+func _on_settings_closed() -> void:
+	main_box.show()
+	$Main/Settings.grab_focus()
 
 func _on_credits() -> void:
 	main_box.hide()
