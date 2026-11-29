@@ -16,7 +16,7 @@ const SIZE_DIMS := {
 @export var small_speed := 420.0
 @export var small_jump := -350.0
 @export var big_speed := 150.0
-@export var bounce_factor := 0.8
+@export var bounce_factor := 0.9
 @export var min_bounce := 150.0
 
 var frozen := false

@@ -26,8 +26,8 @@ func _ready() -> void:
 		label.text = letter
 	body_entered.connect(_on_body_entered)
 	var tween := create_tween().set_loops()
-	tween.tween_property(sprite, "position:y", -4.0, 0.7).set_trans(Tween.TRANS_SINE)
-	tween.tween_property(sprite, "position:y", 4.0, 0.7).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(sprite, "position:y", -10.0, 0.7).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(sprite, "position:y", -2.0, 0.7).set_trans(Tween.TRANS_SINE)
 
 func _on_body_entered(body: Node) -> void:
 	if collected or not body.has_method("try_eat"):

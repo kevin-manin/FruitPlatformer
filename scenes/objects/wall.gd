@@ -15,7 +15,7 @@ extends StaticBody2D
 var is_open := false
 var initialized := false
 
-@onready var rect: ColorRect = $ColorRect
+@onready var rect: TextureRect = $Texture
 @onready var collision: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
@@ -45,7 +45,7 @@ func _update_state() -> void:
 	if initialized and not Engine.is_editor_hint() and was_open != is_open:
 		Sfx.play("wall_open" if is_open else "wall_close")
 	collision.set_deferred("disabled", is_open)
-	rect.color = Color(0.3, 0.3, 0.38, 0.25 if is_open else 1.0)
+	rect.modulate.a = 0.25 if is_open else 1.0
 
 func _update_shape() -> void:
 	if not is_node_ready():
@@ -53,4 +53,4 @@ func _update_shape() -> void:
 	(collision.shape as RectangleShape2D).size = size
 	collision.position = Vector2(0, -size.y / 2.0)
 	rect.position = Vector2(-size.x / 2.0, -size.y)
-	rect.size = size
+	rect.size = size * 2.0
