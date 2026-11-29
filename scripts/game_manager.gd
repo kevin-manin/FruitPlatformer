@@ -10,10 +10,42 @@ const WORD := "EPITECH"
 var unlocked_fruits: Array[Fruit.Type] = []
 var letters: Array[String] = []
 var in_progress := false
+var elapsed := 0.0
+var timing := false
+var timer_label: Label
+
+func _ready() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	timer_label = Label.new()
+	timer_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	timer_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	timer_label.position.y = 8
+	timer_label.add_theme_font_size_override("font_size", 28)
+	timer_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	timer_label.add_theme_constant_override("outline_size", 8)
+	timer_label.hide()
+	layer.add_child(timer_label)
+
+func _process(delta: float) -> void:
+	if timing:
+		elapsed += delta
+	timer_label.text = format_time(elapsed)
+
+func format_time(seconds: float) -> String:
+	var minutes := int(seconds / 60.0)
+	var secs := int(seconds) % 60
+	var cents := int(seconds * 100.0) % 100
+	return "%02d:%02d.%02d" % [minutes, secs, cents]
 
 func fruits_for_level(level_path: String, debug_fruits: Array[Fruit.Type]) -> Array[Fruit.Type]:
 	if not in_progress:
 		in_progress = true
+		elapsed = 0.0
+		timing = true
+		timer_label.show()
 		if level_index(level_path) == 0:
 			unlocked_fruits = starting_fruits.duplicate()
 		else:
@@ -32,13 +64,19 @@ func complete_level(level_path: String, fruits: Array[Fruit.Type]) -> void:
 	else:
 		get_tree().reload_current_scene.call_deferred()
 
+func stop_timer() -> void:
+	timing = false
+
 func finish_game() -> void:
+	timing = false
 	get_tree().change_scene_to_packed.call_deferred(end_screen)
 
 func restart_game() -> void:
 	letters.clear()
 	unlocked_fruits.clear()
 	in_progress = false
+	timing = false
+	elapsed = 0.0
 	if not levels.is_empty():
 		get_tree().change_scene_to_packed.call_deferred(levels[0])
 

@@ -55,6 +55,7 @@ func complete_level() -> void:
 
 func finish() -> void:
 	finished = true
+	GameManager.stop_timer()
 	Sfx.play("victory")
 	for player in players:
 		player.unfreeze()
