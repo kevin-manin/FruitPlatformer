@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var debug_fruits: Array[Fruit.Type] = []
+@export var story_intro := false
 
 const SKINS := [
 	preload("res://assets/sprites/characters/man 1.png"),
@@ -16,6 +17,11 @@ var unlocked_fruits: Array[Fruit.Type] = []
 var selected := 0
 var hotbar: CanvasLayer
 var finished := false
+var tip: CanvasLayer
+var story := false
+var bubbles := {}
+var waiting_eat := false
+var prompt: CanvasLayer
 
 func _ready() -> void:
 	for i in players.size():
@@ -27,9 +33,117 @@ func _ready() -> void:
 	hotbar = preload("res://scenes/ui/hotbar.tscn").instantiate()
 	add_child(hotbar)
 	add_child(preload("res://scenes/ui/pause_menu.tscn").instantiate())
+	tip = preload("res://scenes/ui/tip.tscn").instantiate()
+	add_child(tip)
+	if story_intro and GameManager.first_time("story"):
+		story = true
+		GameManager.stop_timer()
+		unlocked_fruits.clear()
+		hotbar.refresh(unlocked_fruits, selected)
+		for player in players:
+			player.unfreeze()
+		_play_intro()
+		return
 	hotbar.refresh(unlocked_fruits, selected)
+	GameManager.start_timer()
 	if not players[0].frozen and not players[1].frozen:
 		players[1].freeze(Fruit.Type.APPLE)
+	_show_rules()
+	for fruit in unlocked_fruits:
+		_explain(fruit)
+
+func _show_rules() -> void:
+	if GameManager.level_index(scene_file_path) == 0 and GameManager.first_time("intro"):
+		tip.add("Bienvenue !", "Tu contrôles deux amis, mais un seul bouge à la fois. Manger un fruit (E) fige celui qui mange et réveille l'autre.\n\nChoisis ton fruit avec 1 à 4.\nR pour recommencer le niveau, Échap pour la pause.")
+
+func _play_intro() -> void:
+	_lock(true)
+	await get_tree().create_timer(0.6).timeout
+	await say(players[0], "On part en balade ?", 2.2)
+	await say(players[1], "Toujours ensemble, comme d'hab !", 2.2)
+	_lock(false)
+
+func _play_apple(eater: Node, other: Node) -> void:
+	_lock(true)
+	await say(eater, "Miam… Hé ! Je ne peux plus bouger !", 2.5)
+	await say(other, "Tu es figé ? Laisse-moi goûter à ce fruit aussi !", 2.5)
+	_show_prompt("Appuie sur E pour manger la pomme")
+	waiting_eat = true
+
+func _after_story_eat(freed: Node, frozen_one: Node) -> void:
+	waiting_eat = false
+	_hide_prompt()
+	_lock(true)
+	await say(freed, "Oh ! Je peux de nouveau bouger !", 2.5)
+	await say(frozen_one, "Oh non, c'est moi qui suis figé maintenant !", 2.5)
+	await say(freed, "Il faut retrouver le saint logo Epitech pour redevenir normaux !", 3.0)
+	_lock(false)
+	_show_rules()
+	_explain(Fruit.Type.APPLE)
+	GameManager.start_timer()
+
+func story_locked() -> bool:
+	return players[0].locked and not waiting_eat
+
+func _lock(value: bool) -> void:
+	for player in players:
+		player.locked = value
+
+func _show_prompt(text: String) -> void:
+	prompt = CanvasLayer.new()
+	prompt.layer = 5
+	var label := Label.new()
+	PixelText.apply(label, text)
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 8)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	label.offset_top = 300
+	label.offset_bottom = 340
+	prompt.add_child(label)
+	add_child(prompt)
+	var tween := label.create_tween().set_loops()
+	tween.tween_property(label, "modulate:a", 0.4, 0.6)
+	tween.tween_property(label, "modulate:a", 1.0, 0.6)
+
+func _hide_prompt() -> void:
+	if prompt:
+		prompt.queue_free()
+		prompt = null
+
+func say(player: Node2D, text: String, duration: float) -> void:
+	if bubbles.has(player) and is_instance_valid(bubbles[player]):
+		bubbles[player].queue_free()
+	var bubble := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(1, 1, 1, 0.95)
+	style.border_color = Color(0.1, 0.1, 0.1)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.set_content_margin_all(8)
+	bubble.add_theme_stylebox_override("panel", style)
+	var label := Label.new()
+	PixelText.apply(label, text)
+	label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+	label.add_theme_font_size_override("font_size", 16)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(180, 0)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bubble.add_child(label)
+	bubble.z_index = 10
+	bubble.modulate.a = 0.0
+	player.add_child(bubble)
+	bubbles[player] = bubble
+	await get_tree().process_frame
+	if not is_instance_valid(bubble):
+		return
+	bubble.position = Vector2(-bubble.size.x / 2.0, -player.get_node("CollisionShape2D").shape.size.y - bubble.size.y - 12.0)
+	bubble.modulate.a = 1.0
+	Sfx.play("select")
+	await get_tree().create_timer(duration).timeout
+	if is_instance_valid(bubble):
+		bubble.queue_free()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("eat"):
@@ -45,11 +159,21 @@ func _unhandled_input(event: InputEvent) -> void:
 				Sfx.play("select")
 				hotbar.refresh(unlocked_fruits, selected)
 
-func unlock_fruit(fruit: Fruit.Type) -> void:
+func unlock_fruit(fruit: Fruit.Type, by: Node = null) -> void:
 	if not unlocked_fruits.has(fruit):
 		unlocked_fruits.append(fruit)
 	selected = unlocked_fruits.find(fruit)
 	hotbar.refresh(unlocked_fruits, selected)
+	if story and fruit == Fruit.Type.APPLE and by in players:
+		story = false
+		by.freeze(Fruit.Type.APPLE)
+		_play_apple(by, players[1] if by == players[0] else players[0])
+		return
+	_explain(fruit)
+
+func _explain(fruit: Fruit.Type) -> void:
+	if GameManager.first_time("fruit_%d" % fruit):
+		tip.add(Fruit.NAMES[fruit], Fruit.DESCRIPTIONS[fruit], Fruit.TEXTURES[fruit])
 
 func complete_level() -> void:
 	GameManager.complete_level(scene_file_path, unlocked_fruits)
@@ -66,7 +190,11 @@ func finish() -> void:
 func eat() -> void:
 	if finished or unlocked_fruits.is_empty():
 		return
+	if story_locked():
+		return
 	var mover = players[0] if not players[0].frozen else players[1]
 	var other = players[1] if mover == players[0] else players[0]
 	if mover.try_eat(unlocked_fruits[selected]):
 		other.unfreeze()
+		if waiting_eat:
+			_after_story_eat(other, mover)

@@ -20,6 +20,7 @@ const SIZE_DIMS := {
 @export var min_bounce := 150.0
 
 var frozen := false
+var locked := false
 var fruit_effect: Fruit.Type = Fruit.Type.APPLE
 var size: Fruit.Size = Fruit.Size.NORMAL
 var shake_tween: Tween
@@ -126,10 +127,10 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity.y += gravity * delta
-	if jump != 0.0 and Input.is_action_just_pressed("jump") and is_on_floor():
+	if jump != 0.0 and not locked and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump
 		Sfx.play("jump")
-	velocity.x = Input.get_axis("move_left", "move_right") * speed
+	velocity.x = 0.0 if locked else Input.get_axis("move_left", "move_right") * speed
 	if velocity.x != 0.0:
 		sprite.flip_h = velocity.x < 0.0
 
@@ -156,7 +157,7 @@ func _check_bounce(fall_speed: float) -> void:
 			return
 
 func _push_crates() -> void:
-	var direction := Input.get_axis("move_left", "move_right")
+	var direction := 0.0 if locked else Input.get_axis("move_left", "move_right")
 	if direction == 0.0:
 		return
 	for i in get_slide_collision_count():
