@@ -7,6 +7,9 @@ const SIZE_DIMS := {
 }
 
 @export var texture: Texture2D
+@export var walk_sheet: Texture2D
+@export var walk_frames := 8
+@export var walk_fps := 12.0
 @export var start_frozen := false
 @export var normal_speed := 300.0
 @export var normal_jump := -450.0
@@ -20,7 +23,11 @@ var frozen := false
 var fruit_effect: Fruit.Type = Fruit.Type.APPLE
 var size: Fruit.Size = Fruit.Size.NORMAL
 var shake_tween: Tween
-var content_rect := Rect2()
+var idle_region := Rect2()
+var walk_region := Rect2()
+var walk_frame_height := 0.0
+var anim_time := 0.0
+var current_frame := -1
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var sprite: Sprite2D = $Sprite
@@ -29,17 +36,31 @@ var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 func _ready() -> void:
 	collision.shape = collision.shape.duplicate()
 	set_texture(texture)
+	set_walk_sheet(walk_sheet)
 	if start_frozen:
 		freeze(Fruit.Type.APPLE)
 
 func set_texture(new_texture: Texture2D) -> void:
 	texture = new_texture
-	sprite.texture = texture
 	if texture:
-		content_rect = Rect2(texture.get_image().get_used_rect())
-		sprite.region_enabled = true
-		sprite.region_rect = content_rect
+		idle_region = Rect2(texture.get_image().get_used_rect())
+	current_frame = -2
+	_show_idle()
 	_apply_size(size)
+
+func set_walk_sheet(new_sheet: Texture2D) -> void:
+	walk_sheet = new_sheet
+	walk_region = Rect2()
+	if walk_sheet == null:
+		return
+	var image := walk_sheet.get_image()
+	walk_frame_height = walk_sheet.get_height() / float(walk_frames)
+	for i in walk_frames:
+		var frame_rect := Rect2i(0, int(i * walk_frame_height), walk_sheet.get_width(), int(walk_frame_height))
+		var used := image.get_region(frame_rect).get_used_rect()
+		if used.size == Vector2i.ZERO:
+			continue
+		walk_region = Rect2(used) if walk_region.size == Vector2.ZERO else walk_region.merge(Rect2(used))
 
 func try_eat(fruit: Fruit.Type) -> bool:
 	var new_size: Fruit.Size = Fruit.SIZE_OF[fruit]
@@ -117,6 +138,7 @@ func _physics_process(delta: float) -> void:
 		Sfx.play("land")
 	_check_bounce(fall_speed)
 	_push_crates()
+	_animate(delta)
 
 func _check_bounce(fall_speed: float) -> void:
 	if fall_speed <= 0.0:
@@ -151,9 +173,46 @@ func _apply_size(new_size: Fruit.Size) -> void:
 	var dims := _dims(new_size)
 	(collision.shape as RectangleShape2D).size = dims
 	collision.position = Vector2(0, -dims.y / 2.0)
-	sprite.position = Vector2(0, -dims.y / 2.0)
-	if texture and content_rect.size.y > 0.0:
-		var factor := dims.y / content_rect.size.y
+	_update_sprite_scale()
+
+func _animate(delta: float) -> void:
+	if walk_sheet == null or walk_region.size == Vector2.ZERO:
+		_show_idle()
+		return
+	if not is_on_floor():
+		_show_walk_frame(int(walk_frames / 2.0))
+		return
+	if absf(velocity.x) < 1.0:
+		anim_time = 0.0
+		_show_idle()
+		return
+	anim_time += delta * walk_fps * absf(velocity.x) / normal_speed
+	_show_walk_frame(int(anim_time) % walk_frames)
+
+func _show_idle() -> void:
+	if current_frame == -1 or texture == null:
+		return
+	current_frame = -1
+	sprite.texture = texture
+	sprite.region_enabled = true
+	sprite.region_rect = idle_region
+	_update_sprite_scale()
+
+func _show_walk_frame(index: int) -> void:
+	if current_frame == index:
+		return
+	current_frame = index
+	sprite.texture = walk_sheet
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(walk_region.position + Vector2(0, index * walk_frame_height), walk_region.size)
+	_update_sprite_scale()
+
+func _update_sprite_scale() -> void:
+	var dims := _dims(size)
+	sprite.position.y = -dims.y / 2.0
+	var height := sprite.region_rect.size.y
+	if sprite.texture and height > 0.0:
+		var factor := dims.y / height
 		sprite.scale = Vector2(factor, factor)
 
 func _find_room(new_size: Fruit.Size):

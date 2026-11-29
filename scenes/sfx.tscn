@@ -9,11 +9,11 @@
 [ext_resource type="AudioStream" uid="uid://iubv5a3a6p03" path="res://assets/audio/shrink.wav" id="7_kysc4"]
 [ext_resource type="AudioStream" uid="uid://b55d0l7rrygu7" path="res://assets/audio/boing.wav" id="8_sqrre"]
 [ext_resource type="AudioStream" uid="uid://c86vfipuim1am" path="res://assets/audio/Door.wav" id="9_e2ech"]
-[ext_resource type="AudioStream" uid="uid://ceyflkmwcksds" path="res://assets/audio/basic music loop.wav" id="9_vnlhl"]
 [ext_resource type="AudioStream" uid="uid://mr33j50cygxv" path="res://assets/audio/unlock.wav" id="10_x1kqs"]
 [ext_resource type="AudioStream" uid="uid://srd3v21p57h2" path="res://assets/audio/Win.wav" id="11_fcgco"]
 [ext_resource type="AudioStream" uid="uid://ce6cm4aye6l5w" path="res://assets/audio/letter.wav" id="11_p0lpm"]
 [ext_resource type="AudioStream" uid="uid://buo40ud1aea3b" path="res://assets/audio/restart.wav" id="12_p0lpm"]
+[ext_resource type="AudioStream" uid="uid://b0etp826kafpj" path="res://assets/audio/basic music loop.ogg" id="14_p0lpm"]
 
 [node name="Sfx" type="Node" unique_id=331750886]
 script = ExtResource("1_sfx")
@@ -30,5 +30,5 @@ fruit_unlock = ExtResource("10_x1kqs")
 letter = ExtResource("11_p0lpm")
 restart = ExtResource("12_p0lpm")
 victory = ExtResource("11_fcgco")
-music = ExtResource("9_vnlhl")
+music = ExtResource("14_p0lpm")
 sfx_volume_db = -0.09

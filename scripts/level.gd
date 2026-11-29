@@ -6,6 +6,10 @@ const SKINS := [
 	preload("res://assets/sprites/characters/man 1.png"),
 	preload("res://assets/sprites/characters/man 2.png"),
 ]
+const WALK_SHEETS := [
+	preload("res://assets/sprites/characters/man-1-v3-sheet.png"),
+	preload("res://assets/sprites/characters/man-2-v4-sheet.png"),
+]
 
 @onready var players := [$Player1, $Player2]
 var unlocked_fruits: Array[Fruit.Type] = []
@@ -17,6 +21,8 @@ func _ready() -> void:
 	for i in players.size():
 		if players[i].texture == null:
 			players[i].set_texture(SKINS[i])
+		if players[i].walk_sheet == null:
+			players[i].set_walk_sheet(WALK_SHEETS[i])
 	unlocked_fruits = GameManager.fruits_for_level(scene_file_path, debug_fruits)
 	hotbar = preload("res://scenes/ui/hotbar.tscn").instantiate()
 	add_child(hotbar)
