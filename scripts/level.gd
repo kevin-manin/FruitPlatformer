@@ -2,6 +2,7 @@ extends Node2D
 
 @export var debug_fruits: Array[Fruit.Type] = []
 @export var story_intro := false
+@export var final_intro := false
 
 const SKINS := [
 	preload("res://assets/sprites/characters/man 1.png"),
@@ -51,6 +52,16 @@ func _ready() -> void:
 	_show_rules()
 	for fruit in unlocked_fruits:
 		_explain(fruit)
+	if final_intro and GameManager.first_time("final_story"):
+		_play_final()
+
+func _play_final() -> void:
+	_lock(true)
+	await get_tree().create_timer(0.6).timeout
+	await say(players[0], "On a rassemblé toutes les lettres du saint logo Epitech !", 3.0)
+	await say(players[1], "Il ne reste plus qu'à monter dessus tous les deux !", 3.0)
+	await say(players[0], "Et on redeviendra enfin normaux !", 2.5)
+	_lock(false)
 
 func _show_rules() -> void:
 	if GameManager.level_index(scene_file_path) == 0 and GameManager.first_time("intro"):
@@ -182,6 +193,9 @@ func finish() -> void:
 	finished = true
 	GameManager.stop_timer()
 	Sfx.play("victory")
+	if final_intro:
+		say(players[0], "On peut bouger tous les deux !", 2.0)
+		say(players[1], "Enfin redevenus normaux !", 2.0)
 	for player in players:
 		player.unfreeze()
 	await get_tree().create_timer(2.0).timeout
